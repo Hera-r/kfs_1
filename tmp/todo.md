@@ -1,0 +1,5 @@
+- Take few moment to understanding the code (VGA text Mode)
+- Add scroll and cursor support to your I/O interface.
+- Add colors support to your I/O interface.
+- Add helpers like printf / printk in order to print information / debug easily.
+- Handle keyboard entries and print them.
