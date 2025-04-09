@@ -1,3 +1,7 @@
+# pour connaitre la taille total du fichier
+du -sh nom_dossier 
+
+
 Pour iso : qemu-system-i386 -cdrom myos.iso
 Pour bin : qemu-system-i386 -kernel build/kernel.bin
 
@@ -27,6 +31,15 @@ NOT | AND |   OR   | Exclusieve-OR
 ~   | &   |   |    |      ^
 ------------------------------------
 
-# VGA TEXT MODE
+# VGA TEXT MODE (display screen)
 
+VGA_WIDTH est dans le sens de x(colonnes), en gros  de 0 a (VGA_WIDTH - 1)
+VGA_HEIGHT est dans le sens du y(lignes), en gros de 0 a (VGA_HEIGHT - 1)
 
+   x → 0        1        2        3     ..     78       79
+ y ↓ ------------------------------------------------------------
+  0 |  'A'    'B'      ' '      'C'     ...    'Z'      '\n'
+  1 |  ...    ...      ...      ...     ...     ...      ...
+  2 |  ...    ...      ...      ...     ...     ...      ...
+...
+ 24 |  ...    ...      ...      ...     ...     ...      ...
