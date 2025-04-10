@@ -6,6 +6,7 @@
 #include <stddef.h>
 #include <stdint.h>
 #include "lib/ft_string.h"
+#include "lib/ft_stdio.h"
 
 enum vga_color {
 	VGA_COLOR_BLACK = 0,
@@ -29,6 +30,20 @@ enum vga_color {
 #define VGA_WIDTH	80
 #define VGA_HEIGHT	25
 #define VGA_MEMORY	0xB8000
+
+extern uint16_t* terminal_buffer;
+extern int terminal_row;
+extern int terminal_column;
+extern uint8_t terminal_color;
+
+
+static inline uint8_t	vga_entry_color(enum vga_color fg, enum vga_color bg) {
+	return fg | bg << 8;
+}
+
+static inline uint16_t	vga_entry(unsigned char uc, uint8_t color) {
+	return (uint16_t) uc | (uint16_t)color << 8;
+}
 
 
 
