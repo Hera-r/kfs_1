@@ -5,7 +5,8 @@ ISO_DIR    = iso
 GRUB_DIR   = $(ISO_DIR)/boot/grub
 
 SRCS       = $(SRC_DIR)/kernel_main.c \
-             $(SRC_DIR)/lib/ft_string.c
+             $(SRC_DIR)/lib/ft_string.c \
+			 $(SRC_DIR)/lib/ft_stdio.c
 OBJS       = $(patsubst $(SRC_DIR)/%.c,$(BUILD_DIR)/%.o,$(SRCS))
 
 ASM_OBJ    = $(BUILD_DIR)/boot.o
