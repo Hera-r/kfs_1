@@ -1,5 +1,4 @@
-#include "lib/ft_string.h"
-
+#include "kernel_main.h"
 
 size_t	ft_strlen(const char *s) {
 	size_t len = 0;
@@ -42,24 +41,26 @@ void	scroll_terminal(void) {
 	}
 }
 
-void terminal_putchar(char c) {
+void	terminal_newline(void) {
+	terminal_column = 0;
+	terminal_row++;
+	if (terminal_row == VGA_HEIGHT) {
+		scroll_terminal();
+		terminal_row = VGA_HEIGHT - 1;
+	}
+}
+
+void	terminal_putchar(char c) {
 	if (c == '\n') {
-		terminal_column = 0;
-		terminal_row++;
-		if (terminal_row == VGA_HEIGHT)
-			terminal_row = 0;
+		terminal_newline();
 		return;
 	}
 
 	terminal_putentry_at(c, terminal_color, terminal_column, terminal_row);
 
 	terminal_column++;
-	if (terminal_column == VGA_WIDTH) {
-		terminal_column = 0;
-		terminal_row++;
-		if (terminal_row == VGA_HEIGHT)
-			scroll_terminal();
-	}
+	if (terminal_column == VGA_WIDTH)
+		terminal_newline();
 }
 
 size_t	terminal_write(const char* data, size_t size) {
@@ -81,10 +82,10 @@ int	ft_putchar(char c)
 	return (1);
 }
 
-size_t	ft_putstr(char *s)
+size_t	ft_putstr(const char *s)
 {
 	if (!s)
-		return (terminal_writestring("(null)"), 6);
+		return (terminal_writestring("(null)"));
 	return (terminal_writestring(s));
 }
 
@@ -119,73 +120,26 @@ void	ft_putnbr(int nb, int *result)
 
 void	ft_nbunsigned(unsigned int nb, int *result)
 {
-	unsigned char	n;
-
 	if (nb > 9)
-	{
-		ft_putnbr(nb / 10, result);
-		ft_putnbr(nb % 10, result);
-	}
-	else
-	{
-		n = nb + '0';
-		(*result)++;
-		ft_putchar(n);
-	}
+		ft_nbunsigned(nb / 10, result);
+	*result += ft_putchar(nb % 10 + '0');
 }
 
 void	ft_hexadecimal(unsigned int nb, int *result, char c)
 {
-	char	*hexa;
+	const char	*hexa;
 
-	if (nb == 0)
-	{
-		ft_putchar('0'); // verifier et mettre terminal_writestring a la place
-		*result += 1;
-	}
+	if (c == 'x')
+		hexa = "0123456789abcdef";
 	else
-	{
-		if (c == 'x')
-			hexa = "0123456789abcdef";
-		else
-			hexa = "0123456789ABCDEF";
-		if (nb >= 16)
-		{
-			ft_hexadecimal(nb / 16, result, c);
-			ft_hexadecimal(nb % 16, result, c);
-		}
-		else
-		{
-			(*result)++;
-			ft_putchar(hexa[nb]);
-		}
-	}
-}
-
-void	ft_hexpointer(uintptr_t nb, int *result)
-{
-	char			*hexa;
-	int				n;
-
-	hexa = "0123456789abcdef";
+		hexa = "0123456789ABCDEF";
 	if (nb >= 16)
-	{
-		ft_hexpointer(nb / 16, result);
-		ft_hexpointer(nb % 16, result);
-	}
-	else
-	{
-		n = (int)nb;
-		(*result)++;
-		ft_putchar(hexa[n]);
-	}
+		ft_hexadecimal(nb / 16, result, c);
+	*result += ft_putchar(hexa[nb % 16]);
 }
 
 void	ft_pointer(void *n, int *result)
 {
-	uintptr_t	s;
-
-	s = (uintptr_t)n;
 	if (n == 0)
 	{
 		terminal_writestring("(nil)");
@@ -196,6 +150,6 @@ void	ft_pointer(void *n, int *result)
 		ft_putchar('0');
 		ft_putchar('x');
 		*result += 2;
-		ft_hexpointer(s, result);
+		ft_hexadecimal((uintptr_t)n, result, 'x');
 	}
 }

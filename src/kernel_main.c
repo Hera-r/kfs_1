@@ -22,6 +22,5 @@ void	terminal_initialize(void) {
 void	kernel_main(void)
 {
 	terminal_initialize();
-	ft_printf("hrandria Manon %d\n", 42);
-
+	ft_printf("Hera-r %d\n", 42);
 }

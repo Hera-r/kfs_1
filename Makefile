@@ -6,7 +6,7 @@ GRUB_DIR   = $(ISO_DIR)/boot/grub
 
 SRCS       = $(SRC_DIR)/kernel_main.c \
              $(SRC_DIR)/lib/ft_string.c \
-			 $(SRC_DIR)/lib/ft_stdio.c
+             $(SRC_DIR)/lib/ft_stdio.c
 OBJS       = $(patsubst $(SRC_DIR)/%.c,$(BUILD_DIR)/%.o,$(SRCS))
 
 ASM_OBJ    = $(BUILD_DIR)/boot.o
@@ -37,7 +37,6 @@ $(ISO_NAME): $(NAME)
 	grub-mkrescue -o $(ISO_NAME) $(ISO_DIR)
 
 $(NAME): $(ASM_OBJ) $(OBJS) linker.ld
-	$(MKDIR) $(BUILD_DIR)
 	$(LD) $(LDFLAGS) -o $@ $(ASM_OBJ) $(OBJS)
 
 $(ASM_OBJ): $(BOOT_DIR)/boot.asm
@@ -45,15 +44,15 @@ $(ASM_OBJ): $(BOOT_DIR)/boot.asm
 	$(NASM) -felf32 $< -o $@
 
 $(BUILD_DIR)/%.o: $(SRC_DIR)/%.c
-	$(MKDIR) $(BUILD_DIR)
+	$(MKDIR) $(dir $@)
 	$(CC) $(CFLAGS) -c $< -o $@
 
 clean:
-	$(RM) $(BUILD_DIR)/*.o $(BUILD_DIR)/lib/*.o $(NAME)
+	$(RM) -r $(BUILD_DIR)
 
 fclean: clean
 	$(RM) $(ISO_NAME)
-	$(RM) -r $(ISO_DIR)/boot/kernel.bin
+	$(RM) -r $(ISO_DIR)
 
 re: fclean all
 
